@@ -19,10 +19,12 @@ public class BattleshipGame {
 
         Scanner scanner = new Scanner(System.in);
         int hitCount = 0;
+        int shotsFired = 0;
 
         System.out.println("=== Welcome, Captain! ===");
         System.out.println("Enemy ship is hiding on positions 0-6.");
         System.out.println("Sink it by hitting all 3 cells");
+
 
         while (hitCount < SHIP_LENGTH) {
             System.out.print("Enter your shot (0-6): ");
@@ -39,14 +41,17 @@ public class BattleshipGame {
 
             // hit register
             if (ocean[guess] == 1) {
-                System.out.println("hit");
+                System.out.println("Hit!");
                 hitCount++;
+                shotsFired++;
             } else {
-                System.out.println("miss");
+                System.out.println("Miss!");
+                shotsFired++;
             }
         }
 
-        System.out.println("You sunk the battleship!");
+        System.out.println("You sank my battleship!");
+        System.out.println("Victory! You sank the enemy ship in " + shotsFired + " shots!");
         scanner.close();
     }
 }
